@@ -37,7 +37,6 @@ HabitFlow/
 
 ## 📸 Screenshots
 ### Home Page
-## 📸 Screenshots
 
 
 ## 🎯 Project Objective
