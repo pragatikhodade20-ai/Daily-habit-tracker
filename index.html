@@ -1,450 +1,102 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habit Tracker App</title>
+    <title>My Habit Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4fb;
+            text-align: center;
+            padding: 20px;
+        }
 
-body {
-    background: #f4f3fb;
-    color: #25243a;
-    padding: 15px;
-}
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
 
-.app {
-    max-width: 480px;
-    min-height: 95vh;
-    margin: auto;
-    background: #fff;
-    border-radius: 25px;
-    padding: 22px 18px 90px;
-    box-shadow: 0 5px 25px #0000000d;
-    position: relative;
-}
+        h1 {
+            color: #5b4bdb;
+        }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
+        .habit {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
 
-header h1 {
-    color: #5b4bdb;
-    font-size: 25px;
-}
+        .habit input {
+            width: 20px;
+            height: 20px;
+        }
 
-header p {
-    color: #999;
-    font-size: 12px;
-    margin-top: 5px;
-}
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #5b4bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
 
-.profile {
-    background: #eeeaff;
-    padding: 12px;
-    border-radius: 50%;
-    font-size: 22px;
-}
-
-.date {
-    background: #f1efff;
-    color: #5b4bdb;
-    padding: 14px;
-    border-radius: 13px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.stat-card {
-    background: #faf9ff;
-    padding: 17px 5px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.stat-card h2 {
-    color: #5b4bdb;
-    font-size: 23px;
-    margin-bottom: 5px;
-}
-
-.stat-card p {
-    font-size: 11px;
-    color: #888;
-}
-
-.progress-box {
-    background: linear-gradient(135deg,#6655e9,#9485fa);
-    padding: 20px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 25px;
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.progress-bar {
-    height: 10px;
-    background: #ffffff55;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    width: 0%;
-    background: white;
-    border-radius: 20px;
-    transition: .3s;
-}
-
-.habit-section h2 {
-    font-size: 19px;
-    margin-bottom: 15px;
-}
-
-.habit {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 10px;
-    border-bottom: 1px solid #eee;
-}
-
-.habit-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.icon {
-    background: #f0edff;
-    padding: 11px;
-    border-radius: 13px;
-    font-size: 21px;
-}
-
-.habit h3 {
-    font-size: 13px;
-    margin-bottom: 5px;
-}
-
-.habit p {
-    font-size: 11px;
-    color: #999;
-}
-
-.habit input {
-    width: 21px;
-    height: 21px;
-    accent-color: #5b4bdb;
-    cursor: pointer;
-}
-
-.habit.done h3 {
-    text-decoration: line-through;
-    color: #aaa;
-}
-
-.add-btn {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 13px;
-    background: #5b4bdb;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.add-btn:active {
-    transform: scale(.98);
-}
-
-.bottom-nav {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    padding: 17px 5px;
-    border-top: 1px solid #eee;
-    background: white;
-    border-radius: 0 0 25px 25px;
-}
-
-.bottom-nav a {
-    text-decoration: none;
-    color: #999;
-    font-size: 11px;
-    text-align: center;
-}
-
-.bottom-nav span {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-.bottom-nav .active {
-    color: #5b4bdb;
-}
-
-@media(max-width:350px) {
-    .app {
-        padding: 18px 12px 85px;
-    }
-
-    .habit h3 {
-        font-size: 12px;
-    }
-}
-</style>
+        p {
+            color: gray;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="app">
+<div class="container">
 
-    <header>
-        <div>
-            <h1>🌱 Habit Tracker</h1>
-            <p>Build better habits every day!</p>
-        </div>
-        <div class="profile">👤</div>
-    </header>
+    <h1>🌱 Habit Tracker</h1>
 
-    <div class="date" id="date"></div>
+    <p>Build better habits every day!</p>
 
-    <div class="stats">
-        <div class="stat-card">
-            <h2 id="total">6</h2>
-            <p>Total Habits</p>
-        </div>
+    <h3>Today's Habits</h3>
 
-        <div class="stat-card">
-            <h2 id="completed">0</h2>
-            <p>Completed</p>
-        </div>
-
-        <div class="stat-card">
-            <h2>🔥 7</h2>
-            <p>Day Streak</p>
-        </div>
+    <div class="habit">
+        <span>💧 Drink Water</span>
+        <input type="checkbox">
     </div>
 
-    <div class="progress-box">
-        <div class="progress-info">
-            <span>Today's Progress</span>
-            <span id="percentage">0%</span>
-        </div>
-
-        <div class="progress-bar">
-            <div class="progress" id="progress"></div>
-        </div>
+    <div class="habit">
+        <span>📚 Read Books</span>
+        <input type="checkbox">
     </div>
 
-    <div class="habit-section">
-
-        <h2>Today's Habits ✨</h2>
-
-        <div id="habitList">
-
-            <div class="habit">
-                <div class="habit-left">
-                    <span class="icon">💧</span>
-                    <div>
-                        <h3>Drink 8 Glasses of Water</h3>
-                        <p>Stay hydrated</p>
-                    </div>
-                </div>
-                <input type="checkbox">
-            </div>
-
-            <div class="habit">
-                <div class="habit-left">
-                    <span class="icon">📚</span>
-                    <div>
-                        <h3>Read for 30 Minutes</h3>
-                        <p>Learn something new</p>
-                    </div>
-                </div>
-                <input type="checkbox">
-            </div>
-
-            <div class="habit">
-                <div class="habit-left">
-                    <span class="icon">🏃</span>
-                    <div>
-                        <h3>Exercise</h3>
-                        <p>Stay active and healthy</p>
-                    </div>
-                </div>
-                <input type="checkbox">
-            </div>
-
-            <div class="habit">
-                <div class="habit-left">
-                    <span class="icon">🧘</span>
-                    <div>
-                        <h3>Meditate for 10 Minutes</h3>
-                        <p>Relax your mind</p>
-                    </div>
-                </div>
-                <input type="checkbox">
-            </div>
-
-            <div class="habit">
-                <div class="habit-left">
-                    <span class="icon">🌙</span>
-                    <div>
-                        <h3>Sleep Before 11 PM</h3>
-                        <p>Get enough rest</p>
-                    </div>
-                </div>
-                <input type="checkbox">
-            </div>
-
-            <div class="habit">
-                <div class="habit-left">
-                    <span class="icon">✍️</span>
-                    <div>
-                        <h3>Write a Daily Journal</h3>
-                        <p>Reflect on your day</p>
-                    </div>
-                </div>
-                <input type="checkbox">
-            </div>
-
-        </div>
-
-        <button class="add-btn" onclick="addHabit()">
-            + Add New Habit
-        </button>
-
+    <div class="habit">
+        <span>🏃 Exercise</span>
+        <input type="checkbox">
     </div>
 
-    <footer></footer>
+    <div class="habit">
+        <span>🧘 Meditation</span>
+        <input type="checkbox">
+    </div>
 
-    <nav class="bottom-nav">
-        <a href="#" class="active"><span>🏠</span>Home</a>
-        <a href="#habitList"><span>📋</span>Habits</a>
-        <a href="#"><span>📊</span>Progress</a>
-        <a href="#"><span>⚙️</span>Settings</a>
-    </nav>
+    <div class="habit">
+        <span>✍️ Write Journal</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="habit">
+        <span>🌙 Sleep Early</span>
+        <input type="checkbox">
+    </div>
+
+    <button>Add New Habit</button>
 
 </div>
-
-<script>
-const dateElement = document.getElementById("date");
-
-dateElement.textContent = "📅 " +
-    new Date().toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-    });
-
-function updateProgress() {
-    const habits = document.querySelectorAll("#habitList .habit");
-    const completed = document.querySelectorAll(
-        "#habitList input:checked"
-    ).length;
-
-    const total = habits.length;
-
-    const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
-
-    document.getElementById("total").textContent = total;
-    document.getElementById("completed").textContent = completed;
-    document.getElementById("percentage").textContent =
-        percentage + "%";
-
-    document.getElementById("progress").style.width =
-        percentage + "%";
-
-    habits.forEach(habit => {
-        habit.classList.toggle(
-            "done",
-            habit.querySelector("input").checked
-        );
-    });
-}
-
-document.getElementById("habitList").addEventListener(
-    "change",
-    updateProgress
-);
-
-function addHabit() {
-    const name = prompt("Enter your new habit:");
-
-    if (!name || !name.trim()) return;
-
-    const habit = document.createElement("div");
-    habit.className = "habit";
-
-    const left = document.createElement("div");
-    left.className = "habit-left";
-
-    const icon = document.createElement("span");
-    icon.className = "icon";
-    icon.textContent = "⭐";
-
-    const details = document.createElement("div");
-
-    const heading = document.createElement("h3");
-    heading.textContent = name.trim();
-
-    const description = document.createElement("p");
-    description.textContent = "Your new daily habit";
-
-    details.append(heading, description);
-    left.append(icon, details);
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-
-    habit.append(left, checkbox);
-
-    document.getElementById("habitList").appendChild(habit);
-
-    updateProgress();
-}
-
-updateProgress();
-</script>
 
 </body>
 </html>
