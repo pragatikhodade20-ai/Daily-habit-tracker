@@ -37,7 +37,7 @@ HabitFlow/
 
 ## 📸 Screenshots
 ### Home Page
-![HabitFlow Home Page](/home/exam/Downloads)
+!(/home/exam/Downloads)
 
 ## 🎯 Project Objective
 The main objective of HabitFlow is to encourage users to develop positive habits, improve consistency, and achieve their daily goals.
