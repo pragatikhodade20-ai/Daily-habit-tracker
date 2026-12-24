@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Habit Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #222;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #5b4bdb;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #777;
+}
+
+.date {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat-card h2 {
+    color: #5b4bdb;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 13px;
+}
+
+.progress-box {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e8e6f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 65%;
+    background: #5b4bdb;
+    border-radius: 20px;
+}
+
+.habit-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.habit-section h2 {
+    margin-bottom: 20px;
+}
+
+.habit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 10px;
+    border-bottom: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.habit:last-child {
+    border-bottom: none;
+}
+
+.habit-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon {
+    font-size: 25px;
+}
+
+.habit h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.habit p {
+    font-size: 12px;
+    color: #999;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #5b4bdb;
+    cursor: pointer;
+}
+
+.add-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #5b4bdb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #4636bf;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 15px 5px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .habit-section {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🌱 Habit Tracker</h1>
+        <p>Build better habits, one day at a time!</p>
+    </header>
+
+    <div class="date">
+        📅 Wednesday, December 24, 2026
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>6</h2>
+            <p>Total Habits</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>4</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>🔥 7</h2>
+            <p>Day Streak</p>
+        </div>
+
+    </div>
+
+    <div class="progress-box">
+
+        <div class="progress-info">
+            <span>Today's Progress</span>
+            <span>65%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+    </div>
+
+    <div class="habit-section">
+
+        <h2>Today's Habits ✨</h2>
+
+        <div class="habit">
+            <div class="habit-left">
+                <span class="icon">💧</span>
+                <div>
+                    <h3>Drink 8 Glasses of Water</h3>
+                    <p>Stay hydrated</p>
+                </div>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+        <div class="habit">
+            <div class="habit-left">
+                <span class="icon">📚</span>
+                <div>
+                    <h3>Read for 30 Minutes</h3>
+                    <p>Learn something new</p>
+                </div>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+        <div class="habit">
+            <div class="habit-left">
+                <span class="icon">🏃</span>
+                <div>
+                    <h3>Exercise</h3>
+                    <p>Stay active and healthy</p>
+                </div>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+        <div class="habit">
+            <div class="habit-left">
+                <span class="icon">🧘</span>
+                <div>
+                    <h3>Meditate for 10 Minutes</h3>
+                    <p>Relax your mind</p>
+                </div>
+            </div>
+            <input type="checkbox>
+        </div>
+
+        <div class="habit">
+            <div class="habit-left">
+                <span class="icon">🌙</span>
+                <div>
+                    <h3>Sleep Before 11 PM</h3>
+                    <p>Get enough rest</p>
+                </div>
+            </div>
+            <input type="checkbox">
+        </div>
+
+        <div class="habit">
+            <div class="habit-left">
+                <span class="icon">✍️</span>
+                <div>
+                    <h3>Write a Daily Journal</h3>
+                    <p>Reflect on your day</p>
+                </div>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+        <button class="add-btn">+ Add New Habit</button>
+
+    </div>
+
+    <footer>
+        Keep going! Small steps lead to big changes. 💜
+    </footer>
+
+</div>
+
+</body>
+</html>
